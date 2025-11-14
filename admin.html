@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Panel admin · Game4Good</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #020617;
+      color: #e5e7eb;
+    }
+
+    .navbar-custom {
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #1f2937;
+      padding-top: 0.35rem;
+      padding-bottom: 0.35rem;
+      z-index: 1030;
+    }
+
+    main {
+      padding-top: 3.5rem;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .card-custom {
+      background: #020617;
+      border-radius: 1rem;
+      border: 1px solid #1f2937;
+    }
+
+    .footer {
+      border-top: 1px solid #1f2937;
+      margin-top: 3rem;
+      padding: 1.5rem 0;
+      font-size: 0.9rem;
+      color: #9ca3af;
+    }
+
+    .form-label {
+      font-size: 0.9rem;
+    }
+
+    .table-dark th,
+    .table-dark td {
+      border-color: #1f2937 !important;
+    }
+
+    .text-muted {
+      color: #9ca3c2 !important;
+    }
+
+    .text-secondary {
+      color: #c7d2fe !important;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav class="navbar navbar-expand-lg fixed-top navbar-dark navbar-custom">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">
+        Game4Good · Panel de administración
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a href="index.html" class="nav-link">Volver al sitio público</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main class="pb-5">
+  <div class="container">
+    <section class="my-4">
+      <h1 class="h3">Panel interno</h1>
+      <p id="saludo" class="text-muted mb-0">
+        Cargando usuario...
+      </p>
+    </section>
+
+    <!-- ABM -->
+    <section class="my-4">
+      <h2 class="section-title">Gestión de torneos y campañas</h2>
+      <p class="small mb-3 text-muted">
+        Ahora las altas, bajas y modificaciones se guardan en data/torneos.json mediante una pequeña API en Python (Flask).
+        Recordá iniciar el servidor antes de operar para ver los cambios reflejados en el sitio público.
+      </p>
+      <div class="row g-4">
+        <!-- Formulario -->
+        <div class="col-lg-5">
+          <div class="card-custom p-4">
+            <h3 class="h5 mb-3">Alta / modificación</h3>
+            <form id="formTorneo">
+              <input type="hidden" id="torneoId">
+
+              <div class="mb-2">
+                <label for="titulo" class="form-label">Título del torneo/campaña</label>
+                <input type="text" class="form-control" id="titulo" required>
+              </div>
+
+              <div class="mb-2">
+                <label for="juego" class="form-label">Juego</label>
+                <input type="text" class="form-control" id="juego" placeholder="EA Sports FC 25, Valorant, etc." required>
+              </div>
+
+              <div class="mb-2">
+                <label for="plataforma" class="form-label">Plataforma</label>
+                <input type="text" class="form-control" id="plataforma" placeholder="PC, PS5, Xbox, multiplataforma">
+              </div>
+
+              <div class="mb-2">
+                <label for="fecha" class="form-label">Fecha</label>
+                <input type="text" class="form-control" id="fecha" placeholder="Ej.: 12 al 28 de abril">
+              </div>
+
+              <div class="mb-2">
+                <label for="cupos" class="form-label">Cupos</label>
+                <input type="number" class="form-control" id="cupos" min="0" placeholder="Ej.: 64">
+              </div>
+
+              <div class="row g-2">
+                <div class="col-md-7">
+                  <div class="mb-2">
+                    <label for="estado" class="form-label">Estado / badge</label>
+                    <input type="text" class="form-control" id="estado" placeholder="A beneficio, En vivo, etc.">
+                  </div>
+                </div>
+                <div class="col-md-5">
+                  <div class="mb-2">
+                    <label for="estadoColor" class="form-label">Color</label>
+                    <select class="form-select" id="estadoColor">
+                      <option value="primary">Primario</option>
+                      <option value="success">Verde</option>
+                      <option value="warning">Amarillo</option>
+                      <option value="info">Celeste</option>
+                      <option value="danger">Rojo</option>
+                      <option value="secondary">Gris</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-2">
+                <label for="descripcion" class="form-label">Descripción breve</label>
+                <textarea class="form-control" id="descripcion" rows="2"
+                          placeholder="Resumen que verán los visitantes en el home"></textarea>
+              </div>
+
+              <div class="mb-2">
+                <label for="objetivo" class="form-label">Objetivo solidario</label>
+                <textarea class="form-control" id="objetivo" rows="2"
+                          placeholder="Ej.: financiar becas de programación para adolescentes"></textarea>
+              </div>
+
+              <div class="mb-2">
+                <label for="reglas" class="form-label">Reglas / enlace a reglamento PDF</label>
+                <input type="text" class="form-control" id="reglas"
+                       placeholder="URL de reglamento o resumen breve">
+              </div>
+
+              <div class="mb-2">
+                <label for="premios" class="form-label">Premios simbólicos</label>
+                <input type="text" class="form-control" id="premios" placeholder="Medallas digitales, skins, etc.">
+              </div>
+
+              <div class="mb-3">
+                <label for="stream" class="form-label">Enlace al stream</label>
+                <input type="text" class="form-control" id="stream" placeholder="URL del canal o transmisión">
+              </div>
+
+              <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary" id="btnGuardar">
+                  Guardar / actualizar
+                </button>
+                <button type="button" class="btn btn-outline-light" id="btnLimpiar">
+                  Limpiar formulario
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Tabla -->
+        <div class="col-lg-7">
+          <div class="card-custom p-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h3 class="h5 mb-0">Listado de torneos y campañas</h3>
+              <span class="badge bg-primary" id="contadorTorneos">0 activos</span>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-dark table-striped align-middle mb-0" id="tablaTorneos">
+                <thead>
+                <tr>
+                  <th>Título</th>
+                  <th>Juego</th>
+                  <th>Fecha</th>
+                  <th>Estado</th>
+                  <th>Cupos</th>
+                  <th>Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                <!-- Se completa por JS -->
+                </tbody>
+              </table>
+            </div>
+            <p class="small text-muted mt-2 mb-0">
+              Para simular la baja, use el botón “Quitar”. Para modificar, use “Editar”, que
+              completará el formulario con los datos seleccionados.
+            </p>
+          </div>
+
+          <!-- Opcional visible -->
+          <div class="card-custom p-3 mt-3">
+            <h3 class="h6 mb-2">Inscriptos y sponsors (ejemplo visual)</h3>
+            <p class="small text-muted">
+              Esta sección ilustra cómo podría verse un listado de inscripciones y sponsors.
+            </p>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <h4 class="small text-uppercase text-secondary">Inscriptos destacados</h4>
+                <ul class="small mb-0">
+                  <li>Equipo “Barrios Unidos” – EA Sports FC</li>
+                  <li>Squad “PixelStorm” – Valorant</li>
+                  <li>Streamers “Solidarios AFK” – maratón de 24 h</li>
+                </ul>
+              </div>
+              <div class="col-md-6">
+                <h4 class="small text-uppercase text-secondary">Sponsors confirmados</h4>
+                <ul class="small mb-0">
+                  <li>Tienda digital de hardware responsable</li>
+                  <li>Cooperativa de alimentos comunitarios</li>
+                  <li>Fundación de educación tecnológica</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+    <span>© 2025 Game4Good · Panel interno de gestión.</span>
+    <span class="small">Acceso restringido a equipo de coordinación.</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Leer parámetro user
+  function obtenerUsuarioDesdeURL() {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('user') || 'admin';
+  }
+
+  const saludo = document.getElementById('saludo');
+  const usuario = obtenerUsuarioDesdeURL();
+  saludo.textContent = 'Bienvenido/a ' + usuario + ', gestioná tus torneos y campañas desde aquí.';
+
+  // Datos iniciales de ejemplo
+  let torneos = [
+    {
+      id: 1,
+      titulo: 'Copa Primavera EA FC',
+      juego: 'EA Sports FC 25',
+      plataforma: 'Multiplataforma',
+      fecha: '12 al 28 de abril',
+      cupos: 64,
+      objetivo: 'Financiar becas deportivas para clubes de barrio.',
+      reglas: 'Reglamento general de fútbol competitivo.',
+      premios: 'Trofeos simbólicos y camisetas personalizadas.',
+      stream: 'https://ejemplo.com/stream/primavera'
+    },
+    {
+      id: 2,
+      titulo: 'Liga Comunitaria de Valorant',
+      juego: 'Valorant',
+      plataforma: 'PC',
+      fecha: 'Mayo – julio',
+      cupos: 16,
+      objetivo: 'Talleres de robótica y programación.',
+      reglas: 'Formato liga todos contra todos.',
+      premios: 'Insignias digitales y coaching grupal.',
+      stream: 'https://ejemplo.com/stream/valorant'
+    }
+  ];
+  let siguienteId = 3;
+
+  const tablaTorneos = document.querySelector('#tablaTorneos tbody');
+  const contadorTorneos = document.getElementById('contadorTorneos');
+  const formTorneo = document.getElementById('formTorneo');
+
+  function actualizarContador() {
+    contadorTorneos.textContent = torneos.length + ' activos';
+  }
+
+  function renderizarTorneos() {
+    tablaTorneos.innerHTML = '';
+    torneos.forEach(t => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${t.titulo}</td>
+        <td>${t.juego}</td>
+        <td>${t.fecha}</td>
+        <td>${t.cupos || '-'}</td>
+        <td>
+          <button class="btn btn-sm btn-outline-light me-1" data-id="${t.id}" data-action="editar">Editar</button>
+          <button class="btn btn-sm btn-outline-danger" data-id="${t.id}" data-action="borrar">Quitar</button>
+        </td>
+      `;
+      tablaTorneos.appendChild(tr);
+    });
+    actualizarContador();
+  }
+
+  function limpiarFormulario() {
+    formTorneo.reset();
+    document.getElementById('torneoId').value = '';
+    document.getElementById('btnGuardar').textContent = 'Guardar / actualizar';
+  }
+
+  // Alta / modificación
+  formTorneo.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const id = document.getElementById('torneoId').value;
+    const nuevo = {
+      id: id ? Number(id) : siguienteId++,
+      titulo: document.getElementById('titulo').value.trim(),
+      juego: document.getElementById('juego').value.trim(),
+      plataforma: document.getElementById('plataforma').value.trim(),
+      fecha: document.getElementById('fecha').value.trim(),
+      cupos: Number(document.getElementById('cupos').value) || 0,
+      objetivo: document.getElementById('objetivo').value.trim(),
+      reglas: document.getElementById('reglas').value.trim(),
+      premios: document.getElementById('premios').value.trim(),
+      stream: document.getElementById('stream').value.trim()
+    };
+
+    if (!nuevo.titulo || !nuevo.juego) {
+      alert('El título y el juego son obligatorios.');
+      return;
+    }
+
+    if (id) {
+      // Modificación
+      torneos = torneos.map(t => t.id === Number(id) ? nuevo : t);
+    } else {
+      // Alta
+      torneos.push(nuevo);
+    }
+    renderizarTorneos();
+    limpiarFormulario();
+  });
+
+  document.getElementById('btnLimpiar').addEventListener('click', limpiarFormulario);
+
+  // Baja / editar
+  tablaTorneos.addEventListener('click', function (e) {
+    const btn = e.target;
+    const action = btn.getAttribute('data-action');
+    const id = Number(btn.getAttribute('data-id'));
+    if (!action || !id) return;
+
+    if (action === 'borrar') {
+      if (confirm('¿Seguro que querés quitar este torneo/campaña?')) {
+        torneos = torneos.filter(t => t.id !== id);
+        renderizarTorneos();
+      }
+    }
+
+    if (action === 'editar') {
+      const t = torneos.find(t => t.id === id);
+      if (!t) return;
+      document.getElementById('torneoId').value = t.id;
+      document.getElementById('titulo').value = t.titulo;
+      document.getElementById('juego').value = t.juego;
+      document.getElementById('plataforma').value = t.plataforma;
+      document.getElementById('fecha').value = t.fecha;
+      document.getElementById('cupos').value = t.cupos;
+      document.getElementById('objetivo').value = t.objetivo;
+      document.getElementById('reglas').value = t.reglas;
+      document.getElementById('premios').value = t.premios;
+      document.getElementById('stream').value = t.stream;
+      document.getElementById('btnGuardar').textContent = 'Actualizar torneo/campaña';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+
+  // Inicializar
+  renderizarTorneos();
+</script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiero colaborar · Game4Good</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #020617;
+      color: #e5e7eb;
+    }
+
+    .navbar-custom {
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #1f2937;
+      padding-top: 0.35rem;
+      padding-bottom: 0.35rem;
+      z-index: 1030;
+    }
+
+    main {
+      padding-top: 3.5rem;
+    }
+
+    .card-custom {
+      background: #020617;
+      border-radius: 1rem;
+      border: 1px solid #1f2937;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .footer {
+      border-top: 1px solid #1f2937;
+      margin-top: 3rem;
+      padding: 1.5rem 0;
+      font-size: 0.9rem;
+      color: #9ca3af;
+    }
+
+    .campo-dinamico {
+      display: none;
+    }
+
+    .text-muted {
+      color: #9ca3c2 !important;
+    }
+
+    .text-secondary {
+      color: #c7d2fe !important;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav class="navbar navbar-expand-lg fixed-top navbar-dark navbar-custom">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">
+        Game4Good · Colaborar
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a href="index.html" class="nav-link">Volver al home</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main class="pb-5">
+  <div class="container">
+    <section class="my-4">
+      <h1 class="section-title">Formulario de colaboración</h1>
+      <p class="text-muted">
+        Completá tus datos y elegí cómo querés sumar al proyecto. Tu aporte se registra
+        para que podamos informarte sobre el impacto concreto de cada campaña.
+      </p>
+    </section>
+
+    <section>
+      <div class="row g-4">
+        <div class="col-lg-7 order-2 order-lg-1">
+          <div class="card-custom p-4">
+            <form id="formColaboracion">
+              <!-- Datos personales -->
+              <h2 class="h5 mb-3">Datos personales</h2>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="nombre" class="form-label">Nombre y apellido</label>
+                  <input type="text" class="form-control" id="nombre" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="email" class="form-label">Correo electrónico</label>
+                  <input type="email" class="form-control" id="email" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="pais" class="form-label">País / región</label>
+                  <input type="text" class="form-control" id="pais" placeholder="Argentina, Perú, México, etc.">
+                </div>
+                <div class="col-md-6">
+                  <label for="juegoFavorito" class="form-label">Juego o género favorito</label>
+                  <input type="text" class="form-control" id="juegoFavorito">
+                </div>
+              </div>
+
+              <hr class="my-4">
+
+              <!-- Tipo de colaboración -->
+              <h2 class="h5 mb-3">Tipo de colaboración</h2>
+              <div class="mb-3">
+                <label class="form-label">¿Cómo querés colaborar?</label>
+                <select class="form-select" id="tipoColaboracion" required>
+                  <option value="">Elegí una opción</option>
+                  <option value="dinero">Dinero</option>
+                  <option value="trabajo">Trabajo / voluntariado</option>
+                  <option value="difusion">Difusión</option>
+                </select>
+              </div>
+
+              <!-- Dinero -->
+              <div id="bloqueDinero" class="campo-dinamico mt-3">
+                <h3 class="h6 mb-2">Colaboración económica</h3>
+                <div class="row g-3">
+                  <div class="col-md-4">
+                    <label for="monto" class="form-label">Monto estimado</label>
+                    <input type="number" class="form-control" id="monto" min="0" placeholder="Ej.: 2000">
+                  </div>
+                  <div class="col-md-4">
+                    <label for="tipoAporte" class="form-label">Tipo de aporte</label>
+                    <select id="tipoAporte" class="form-select">
+                      <option value="unico">Único</option>
+                      <option value="mensual">Mensual</option>
+                    </select>
+                  </div>
+                  <div class="col-md-4">
+                    <label for="medioPago" class="form-label">Medio de pago</label>
+                    <select id="medioPago" class="form-select">
+                      <option>Transferencia bancaria</option>
+                      <option>Tarjeta de crédito/débito</option>
+                      <option>Plataforma de pago digital</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Trabajo -->
+              <div id="bloqueTrabajo" class="campo-dinamico mt-3">
+                <h3 class="h6 mb-2">Trabajo / voluntariado</h3>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="rol" class="form-label">Rol en el que te gustaría ayudar</label>
+                    <input type="text" class="form-control" id="rol" placeholder="Ej.: caster, moderación, diseño gráfico">
+                  </div>
+                  <div class="col-md-6">
+                    <label for="zona" class="form-label">Zona o huso horario</label>
+                    <input type="text" class="form-control" id="zona" placeholder="Ej.: CABA, Lima, CDMX, online">
+                  </div>
+                  <div class="col-md-6">
+                    <label for="disponibilidad" class="form-label">Disponibilidad aproximada</label>
+                    <input type="text" class="form-control" id="disponibilidad" placeholder="Ej.: 6 hs semanales, fines de semana">
+                  </div>
+                  <div class="col-md-6">
+                    <label for="plataformaPref" class="form-label">Plataforma o juego preferido</label>
+                    <input type="text" class="form-control" id="plataformaPref" placeholder="Twitch, YouTube, juegos específicos">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Difusión -->
+              <div id="bloqueDifusion" class="campo-dinamico mt-3">
+                <h3 class="h6 mb-2">Difusión</h3>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="redes" class="form-label">Redes o canales que usás</label>
+                    <input type="text" class="form-control" id="redes" placeholder="Twitch, Instagram, TikTok, Discord, etc.">
+                  </div>
+                  <div class="col-md-6">
+                    <label for="frecuencia" class="form-label">Frecuencia de publicaciones</label>
+                    <input type="text" class="form-control" id="frecuencia" placeholder="Ej.: 3 veces por semana, streams diarios">
+                  </div>
+                  <div class="col-12">
+                    <label for="mensajeClave" class="form-label">Mensaje que te gustaría transmitir</label>
+                    <textarea id="mensajeClave" class="form-control" rows="2"
+                              placeholder="Ej.: visibilizar que jugar también puede sostener proyectos sociales concretos."></textarea>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label">Kit de prensa</label>
+                    <p class="small text-muted mb-1">
+                      Podés descargar un kit con logos, ejemplos de posteos y lineamientos básicos.
+                    </p>
+                    <a href="#" class="btn btn-outline-light btn-sm">
+                      Descargar kit de prensa
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <hr class="my-4">
+
+              <div class="mb-3">
+                <label for="comentarios" class="form-label">Comentarios adicionales</label>
+                <textarea id="comentarios" class="form-control" rows="2"
+                          placeholder="Contanos si querés apoyar una campaña específica o si formás parte de alguna organización."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary">
+                Enviar propuesta de colaboración
+              </button>
+
+              <p id="mensajeEnvio" class="small mt-3 mb-0"></p>
+            </form>
+          </div>
+        </div>
+
+        <!-- Lateral informativo -->
+        <div class="col-lg-5 order-1 order-lg-2">
+          <div class="card-custom p-4 mb-3">
+            <h2 class="h6 text-uppercase text-secondary">¿Qué hacemos con tu aporte?</h2>
+            <ul class="small mb-0">
+              <li>Registramos cada contribución en un tablero interno con destino y estado.</li>
+              <li>Asignamos tu ayuda a la campaña activa con mayor urgencia o a la que vos elijas.</li>
+              <li>Publicamos informes periódicos con montos, recibos y fotos de las actividades.</li>
+            </ul>
+          </div>
+          <div class="card-custom p-4">
+            <h2 class="h6 text-uppercase text-secondary">Ejemplos de impacto</h2>
+            <ul class="small mb-2">
+              <li>Inscripciones de un torneo financiaron becas de programación para 25 adolescentes.</li>
+              <li>Una maratón de streams cubrió tres meses de alimentos para un comedor comunitario.</li>
+              <li>Equipos de esports donaron sus premios simbólicos para comprar equipamiento deportivo.</li>
+            </ul>
+            <p class="small text-muted mb-0">
+              Si completás el formulario, te vamos a contactar por mail para confirmar los
+              datos y contarte en qué campaña se aplicará tu colaboración.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+    <span>© 2025 Game4Good · Todas las colaboraciones se registran de forma transparente.</span>
+    <span class="small">Contacto: colaboraciones@game4good.org</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const tipoColaboracion = document.getElementById('tipoColaboracion');
+  const bloqueDinero = document.getElementById('bloqueDinero');
+  const bloqueTrabajo = document.getElementById('bloqueTrabajo');
+  const bloqueDifusion = document.getElementById('bloqueDifusion');
+  const mensajeEnvio = document.getElementById('mensajeEnvio');
+  const formColaboracion = document.getElementById('formColaboracion');
+
+  function actualizarBloques() {
+    const valor = tipoColaboracion.value;
+    bloqueDinero.style.display = valor === 'dinero' ? 'block' : 'none';
+    bloqueTrabajo.style.display = valor === 'trabajo' ? 'block' : 'none';
+    bloqueDifusion.style.display = valor === 'difusion' ? 'block' : 'none';
+  }
+
+  tipoColaboracion.addEventListener('change', actualizarBloques);
+
+  formColaboracion.addEventListener('submit', function (e) {
+    e.preventDefault();
+    mensajeEnvio.textContent = 'Gracias por tu interés en colaborar. Tu propuesta fue registrada y te contactaremos por correo electrónico.';
+    mensajeEnvio.className = 'small text-success';
+    formColaboracion.reset();
+    actualizarBloques();
+  });
+
+  actualizarBloques();
+</script>
+</body>
+</html>

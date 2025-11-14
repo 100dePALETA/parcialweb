@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Game4Good - Torneos solidarios</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+  <!-- Estilos propios -->
+  <style>
+    :root {
+      --primary-color: #3b82f6;
+      --secondary-color: #0f172a;
+      --accent-color: #22c55e;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0b1120;
+      color: #e5e7eb;
+    }
+
+    .navbar-custom {
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #1f2937;
+      padding-top: 0.35rem;
+      padding-bottom: 0.35rem;
+      z-index: 1030;
+    }
+
+    .navbar-brand span {
+      color: var(--primary-color);
+      font-weight: 700;
+    }
+
+    main {
+      padding-top: 3.5rem;
+    }
+
+    .hero {
+      padding: 4rem 0 3rem;
+      background: radial-gradient(circle at top, #1d4ed8 0, #020617 55%);
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      font-weight: 800;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      max-width: 600px;
+      color: #cbd5f5;
+    }
+
+    .badge-pill {
+      border-radius: 9999px;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: #e5e7eb;
+    }
+
+    .card-custom {
+      background: #020617;
+      border: 1px solid #1f2937;
+      border-radius: 1rem;
+      height: 100%;
+    }
+
+    .card-custom h5 {
+      color: #e5e7eb;
+    }
+
+    .rating-badge {
+      background: rgba(34, 197, 94, 0.15);
+      color: #bbf7d0;
+      border-radius: 999px;
+      padding: 0.15rem 0.65rem;
+      font-size: 0.75rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      display: block;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .gallery-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: linear-gradient(180deg, rgba(2, 6, 23, 0) 0%, rgba(2, 6, 23, 0.85) 100%);
+      color: #f8fafc;
+    }
+
+    .gallery-img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .login-card {
+      background: #020617;
+      border-radius: 1rem;
+      border: 1px solid #1f2937;
+    }
+
+    .footer {
+      border-top: 1px solid #1f2937;
+      margin-top: 3rem;
+      padding: 1.5rem 0;
+      font-size: 0.9rem;
+      color: #9ca3af;
+    }
+
+    .rank-table thead {
+      background: #020617;
+    }
+
+    .rank-table th,
+    .rank-table td {
+      border-color: #1f2937 !important;
+    }
+
+    .pill {
+      border-radius: 999px;
+      padding: 0.1rem 0.5rem;
+      font-size: 0.75rem;
+    }
+
+    .pill-contrast-blue {
+      background: rgba(59, 130, 246, 0.18);
+      border: 1px solid rgba(59, 130, 246, 0.5);
+      color: #e0f2fe;
+    }
+
+    .pill-contrast-green {
+      background: rgba(34, 197, 94, 0.18);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #d1fae5;
+    }
+
+    .text-muted {
+      color: #9ca3c2 !important;
+    }
+
+    @media (max-width: 767.98px) {
+      .hero {
+        padding-top: 3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav class="navbar navbar-expand-lg fixed-top navbar-dark navbar-custom">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">
+        <span>Game4Good</span> · Gaming con impacto social
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#mision">Misión</a></li>
+          <li class="nav-item"><a class="nav-link" href="#torneos">Torneos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#reglamentos">Reglamentos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#ranking">Ranking</a></li>
+          <li class="nav-item"><a class="nav-link" href="#testimonios">Testimonios</a></li>
+          <li class="nav-item"><a class="nav-link" href="#galeria">Galería</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-7">
+          <div class="mb-3">
+            <span class="badge badge-pill bg-success-subtle text-success-emphasis">
+              💙 Gaming + solidaridad en tiempo real
+            </span>
+          </div>
+          <h1 class="hero-title mb-3">
+            Torneos de videojuegos que financian causas reales
+          </h1>
+          <p class="hero-subtitle mb-4">
+            Organizamos ligas y campañas benéficas donde cada inscripción, donación y stream
+            se transforma en horas de comedor comunitario, becas de estudio y equipamiento
+            para proyectos sociales.
+          </p>
+          <div class="d-flex flex-wrap gap-2 mb-4">
+            <div class="pill bg-primary text-white">+1200 jugadores activos</div>
+            <div class="pill pill-contrast-blue">
+              +30 campañas solidarias
+            </div>
+            <div class="pill pill-contrast-green">
+              Transparencia pública de donaciones
+            </div>
+          </div>
+          <a href="#torneos" class="btn btn-primary me-2 mb-2">
+            Ver torneos en curso
+          </a>
+          <a href="quierocolaborar.html" class="btn btn-outline-light mb-2">
+            Quiero colaborar ahora
+          </a>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="login-card p-4 shadow-sm">
+            <h2 class="h5 mb-3">Ingreso para administradores</h2>
+            <p class="text-muted mb-3 small">
+              Panel interno para gestionar torneos y campañas. Solo usuarios autorizados.
+            </p>
+            <form id="loginForm" novalidate>
+              <div class="mb-3">
+                <label for="user" class="form-label">Usuario</label>
+                <input type="text" class="form-control" id="user" placeholder="mari" required>
+              </div>
+              <div class="mb-3">
+                <label for="password" class="form-label">Clave</label>
+                <input type="password" class="form-control" id="password" placeholder="123" required>
+              </div>
+              <div id="loginMessage" class="small mb-2"></div>
+              <button type="submit" class="btn btn-primary w-100">
+                Ingresar
+              </button>
+            </form>
+            <p class="text-muted small mt-3 mb-0">
+              Las credenciales se usan solo para acceder al panel de gestión de este sitio de práctica.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISIÓN -->
+  <section id="mision" class="py-5">
+    <div class="container">
+      <h2 class="section-title">Misión y objetivos</h2>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <p>
+            Game4Good conecta comunidades gamer con organizaciones sociales que necesitan
+            recursos. Cada torneo se diseña con una meta concreta: financiar becas de
+            programación para adolescentes, equipar comedores comunitarios o apoyar
+            proyectos de salud y bienestar.
+          </p>
+          <p>
+            Nuestro objetivo es que cualquier persona que juegue, streamee o comparta
+            contenido pueda transformar su tiempo online en ayuda medible y transparente.
+          </p>
+        </div>
+        <div class="col-md-6">
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item bg-transparent text-light border-secondary">
+              🎯 Financiar al menos 5 campañas solidarias por semestre.
+            </li>
+            <li class="list-group-item bg-transparent text-light border-secondary">
+              📊 Publicar reportes de impacto detallando montos, destino y resultados.
+            </li>
+            <li class="list-group-item bg-transparent text-light border-secondary">
+              🤝 Colaborar con organizaciones verificadas y de alcance territorial real.
+            </li>
+            <li class="list-group-item bg-transparent text-light border-secondary">
+              🎮 Crear espacios seguros e inclusivos para jugar de forma competitiva.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TORNEOS EN CURSO -->
+  <section id="torneos" class="py-5 bg-dark">
+    <div class="container">
+      <h2 class="section-title">Torneos y campañas en curso</h2>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <article class="card-custom p-3 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <h5 class="mb-0">Copa Primavera EA FC</h5>
+              <span class="pill bg-success-subtle text-success-emphasis">A beneficio</span>
+            </div>
+            <p class="small text-muted mb-2">
+              Torneo online de fútbol para financiar becas deportivas para chicas y chicos de clubes de barrio.
+            </p>
+            <ul class="small mb-3">
+              <li>Juego: EA Sports FC 25</li>
+              <li>Plataforma: PC / Consola</li>
+              <li>Fecha: 12 al 28 de abril</li>
+              <li>Cupos: 64 equipos</li>
+              <li>Objetivo solidario: 40 becas anuales</li>
+            </ul>
+            <div class="mt-auto d-flex justify-content-between align-items-center">
+              <button class="btn btn-sm btn-primary"
+                      onclick="window.location.href='quierocolaborar.html'">
+                Quiero colaborar
+              </button>
+              <a href="#reglamentos" class="small text-decoration-none">Ver reglamento</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <article class="card-custom p-3 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <h5 class="mb-0">Maratón Solidaria de Streams</h5>
+              <span class="pill bg-warning text-dark">En vivo</span>
+            </div>
+            <p class="small text-muted mb-2">
+              Creadoras y creadores de contenido transmiten 24 horas para financiar una cocina comunitaria.
+            </p>
+            <ul class="small mb-3">
+              <li>Juegos: variedad / categoría “Just Chatting”</li>
+              <li>Plataforma: Twitch / YouTube</li>
+              <li>Fecha: 4 de mayo</li>
+              <li>Objetivo solidario: equipamiento de cocina y alimentos</li>
+            </ul>
+            <div class="mt-auto d-flex justify-content-between align-items-center">
+              <button class="btn btn-sm btn-primary"
+                      onclick="window.location.href='quierocolaborar.html'">
+                Quiero colaborar
+              </button>
+              <a href="#galeria" class="small text-decoration-none">Ver streams anteriores</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <article class="card-custom p-3 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <h5 class="mb-0">Liga Comunitaria de Valorant</h5>
+              <span class="pill bg-info text-dark">Inscripción abierta</span>
+            </div>
+            <p class="small text-muted mb-2">
+              Liga por temporadas donde cada ronda acumula puntos destinados a talleres de tecnología.
+            </p>
+            <ul class="small mb-3">
+              <li>Juego: Valorant</li>
+              <li>Plataforma: PC</li>
+              <li>Fecha: temporada mayo–julio</li>
+              <li>Objetivo solidario: talleres de robótica y programación</li>
+            </ul>
+            <div class="mt-auto d-flex justify-content-between align-items-center">
+              <button class="btn btn-sm btn-primary"
+                      onclick="window.location.href='quierocolaborar.html'">
+                Quiero colaborar
+              </button>
+              <span class="rating-badge">Comunidad destacada ⭐ 4.9</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGLAMENTOS -->
+  <section id="reglamentos" class="py-5">
+    <div class="container">
+      <h2 class="section-title">Reglamentos y transparencia</h2>
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <p>
+            Cada torneo cuenta con un reglamento claro sobre inscripción, formato de juego,
+            puntajes, comportamiento esperado y criterios de expulsión. También detallamos
+            cómo se distribuyen los premios simbólicos y cómo se registra la recaudación solidaria.
+          </p>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item bg-transparent text-light border-secondary">
+              📘 Reglamento general de torneos
+              (<a href="docs/reglamento-general.pdf" class="link-primary text-decoration-none" download>PDF descargable</a>)
+            </li>
+            <li class="list-group-item bg-transparent text-light border-secondary">
+              📑 Código de convivencia y juego responsable
+              (<a href="#" class="link-primary text-decoration-none">PDF descargable</a>)
+            </li>
+            <li class="list-group-item bg-transparent text-light border-secondary">
+              📄 Política de datos y privacidad
+              (<a href="#" class="link-primary text-decoration-none">PDF descargable</a>)
+            </li>
+          </ul>
+        </div>
+        <div class="col-lg-6">
+          <p>
+            Todas las campañas sociales tienen un informe público donde se detalla:
+          </p>
+          <ul>
+            <li>Monto recaudado y fecha de transferencia.</li>
+            <li>Organización beneficiaria y contacto de referencia.</li>
+            <li>Resumen fotográfico y de actividades realizadas.</li>
+          </ul>
+          <p class="small text-muted mb-0">
+            Para auditorías adicionales, las organizaciones aliadas pueden solicitar acceso
+            al registro completo de movimientos y comprobantes.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RANKING -->
+  <section id="ranking" class="py-5 bg-dark">
+    <div class="container">
+      <h2 class="section-title">Ranking de la comunidad</h2>
+      <div class="table-responsive">
+        <table class="table table-dark table-striped align-middle rank-table">
+          <thead>
+          <tr>
+            <th scope="col">Posición</th>
+            <th scope="col">Jugador/a</th>
+            <th scope="col">Juego principal</th>
+            <th scope="col">Puntos competitivos</th>
+            <th scope="col">Impacto solidario</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <th scope="row">1</th>
+            <td>Lu “Nova” Ramírez</td>
+            <td>Valorant</td>
+            <td>2.340</td>
+            <td>12 campañas apoyadas</td>
+          </tr>
+          <tr>
+            <th scope="row">2</th>
+            <td>Tomás “Pixel” Duarte</td>
+            <td>EA Sports FC</td>
+            <td>2.120</td>
+            <td>8 campañas apoyadas</td>
+          </tr>
+          <tr>
+            <th scope="row">3</th>
+            <td>Sofía “Aura” Torres</td>
+            <td>Juego variado</td>
+            <td>1.980</td>
+            <td>Maratón de streams solidarios</td>
+          </tr>
+          <tr>
+            <th scope="row">4</th>
+            <td>Equipo “Barrios Unidos”</td>
+            <td>EA Sports FC</td>
+            <td>1.740</td>
+            <td>Clubes de barrio beneficiados</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section id="testimonios" class="py-5">
+    <div class="container">
+      <h2 class="section-title">Testimonios de la comunidad</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card-custom p-3 h-100">
+            <p class="mb-2">
+              “Nunca había sentido que mis horas de juego podían convertirse en becas reales.
+              El torneo me dio equipo, amigos y ganas de seguir ayudando.”
+            </p>
+            <p class="small mb-0 text-muted">
+              — Mica, jugadora de la Liga Comunitaria
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card-custom p-3 h-100">
+            <p class="mb-2">
+              “Gracias al apoyo de Game4Good pudimos equipar el comedor y sumar más
+              personas voluntarias desde la comunidad gamer.”
+            </p>
+            <p class="small mb-0 text-muted">
+              — Luciana, coordinadora de comedor comunitario
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card-custom p-3 h-100">
+            <p class="mb-2">
+              “Streamear sabiendo que cada donación va directo a un proyecto concreto
+              cambia por completo la relación con el chat.”
+            </p>
+            <p class="small mb-0 text-muted">
+              — Fede, creador de contenido
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section id="galeria" class="py-5 bg-dark">
+    <div class="container">
+      <h2 class="section-title">Galería: streams, finales y entrega de donaciones</h2>
+      <div class="row g-3">
+        <div class="col-6 col-md-3">
+          <a href="#" class="gallery-item">
+            <img src="assets/img/galeria-final-eafc.jpg" alt="Final torneo EA FC" class="gallery-img">
+            <span class="gallery-caption">Final torneo EA FC</span>
+          </a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a href="#" class="gallery-item">
+            <img src="assets/img/galeria-streams.jpg" alt="Marat&oacute;n de streams solidarios" class="gallery-img">
+            <span class="gallery-caption">Marat&oacute;n de streams solidarios</span>
+          </a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a href="#" class="gallery-item">
+            <img src="assets/img/galeria-donaciones.jpg" alt="Entrega de donaciones" class="gallery-img">
+            <span class="gallery-caption">Entrega de donaciones</span>
+          </a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a href="#" class="gallery-item">
+            <img src="assets/img/galeria-comunidad.jpg" alt="Comunidad gamer solidaria" class="gallery-img">
+            <span class="gallery-caption">Comunidad gamer solidaria</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+    <span>© 2025 Game4Good · Plataforma de torneos solidarios.</span>
+    <span class="small">
+      Contacto: equipo@game4good.org · Redes: @game4good
+    </span>
+  </div>
+</footer>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Login simple
+  const loginForm = document.getElementById('loginForm');
+  const loginMessage = document.getElementById('loginMessage');
+
+  loginForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const user = document.getElementById('user').value.trim();
+    const pass = document.getElementById('password').value.trim();
+
+    if (user === 'mari' && pass === '123') {
+      loginMessage.textContent = '';
+      const url = 'admin.html?user=' + encodeURIComponent(user);
+      window.location.href = url;
+    } else {
+      loginMessage.textContent = 'Usuario incorrecto';
+      loginMessage.className = 'small text-danger';
+    }
+  });
+</script>
+</body>
+</html>
