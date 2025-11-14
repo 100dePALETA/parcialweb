@@ -64,6 +64,44 @@
     .text-secondary {
       color: #c7d2fe !important;
     }
+
+    .btn-action {
+      border-radius: 999px;
+      font-weight: 600;
+      padding: 0.2rem 0.9rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-action:focus-visible {
+      outline: 2px solid rgba(59, 130, 246, 0.5);
+      outline-offset: 2px;
+    }
+
+    .btn-edit {
+      background: rgba(99, 102, 241, 0.15);
+      color: #c7d2fe;
+      border: 1px solid rgba(99, 102, 241, 0.6);
+    }
+
+    .btn-edit:hover {
+      background: #6366f1;
+      border-color: #818cf8;
+      color: #020617;
+      box-shadow: 0 0 10px rgba(99, 102, 241, 0.45);
+    }
+
+    .btn-delete {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fecaca;
+      border: 1px solid rgba(248, 113, 113, 0.7);
+    }
+
+    .btn-delete:hover {
+      background: #ef4444;
+      border-color: #fca5a5;
+      color: #020617;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.4);
+    }
   </style>
 </head>
 <body>
@@ -325,10 +363,11 @@
         <td>${t.titulo}</td>
         <td>${t.juego}</td>
         <td>${t.fecha}</td>
+        <td>${t.estado ?? 'Activo'}</td>
         <td>${t.cupos || '-'}</td>
         <td>
-          <button class="btn btn-sm btn-outline-light me-1" data-id="${t.id}" data-action="editar">Editar</button>
-          <button class="btn btn-sm btn-outline-danger" data-id="${t.id}" data-action="borrar">Quitar</button>
+          <button class="btn btn-sm btn-action btn-edit me-2" data-id="${t.id}" data-action="editar">Editar</button>
+          <button class="btn btn-sm btn-action btn-delete" data-id="${t.id}" data-action="borrar">Quitar</button>
         </td>
       `;
       tablaTorneos.appendChild(tr);
